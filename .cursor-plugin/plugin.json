@@ -1,0 +1,13 @@
+{
+  "name": "monoxyde",
+  "description": "Make TikTok photo slideshows for your app from slideshows that already went viral, then schedule them on your TikTok accounts.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Monoxyde"
+  },
+  "homepage": "https://monoxyde.com/mcp/",
+  "repository": "https://github.com/usemonoxyde/monoxyde-plugin",
+  "license": "MIT",
+  "keywords": ["tiktok", "slideshows", "carousels", "app-marketing", "social-media", "scheduling"],
+  "logo": "assets/logo.svg"
+}

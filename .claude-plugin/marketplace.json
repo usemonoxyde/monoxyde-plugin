@@ -1,0 +1,15 @@
+{
+  "name": "monoxyde",
+  "description": "The Monoxyde plugin: TikTok photo slideshows for your app, made and scheduled from your AI assistant.",
+  "owner": {
+    "name": "Monoxyde",
+    "url": "https://monoxyde.com"
+  },
+  "plugins": [
+    {
+      "name": "monoxyde",
+      "source": "./",
+      "description": "Make TikTok photo slideshows for your app from slideshows that already went viral, then schedule them on your TikTok accounts."
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "name": "monoxyde",
+  "version": "1.0.0",
+  "description": "Make TikTok photo slideshows for your app from slideshows that already went viral, then schedule them on your TikTok accounts.",
+  "author": {
+    "name": "Monoxyde",
+    "url": "https://monoxyde.com"
+  },
+  "homepage": "https://monoxyde.com/mcp/",
+  "repository": "https://github.com/usemonoxyde/monoxyde-plugin",
+  "license": "MIT",
+  "keywords": ["tiktok", "slideshows", "carousels", "app-marketing", "social-media", "scheduling"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Monoxyde",
+    "shortDescription": "TikTok slideshows for your app",
+    "longDescription": "Monoxyde makes TikTok photo slideshows for your app or product and schedules them on your TikTok accounts. Each slideshow is modeled on a blueprint taken from a slideshow that already went viral on TikTok.\n\nWith Monoxyde you can:\n- Add your app from its App Store link or its website, so every slideshow is written for it.\n- Browse blueprints and inspiration posts by niche and by views.\n- Get a writing brief with proven hooks, write each slide's text in the conversation, and build the slideshow with a photo on every slide.\n- Change any slide: new words, another photo, a shorter slide, one slide more or less.\n- Schedule slideshows on the TikTok accounts you connected, or send one to TikTok now. By default a post lands in the TikTok app's drafts, so you can add music before it goes out.\n- See views, likes, comments and shares for what you posted, and make new slideshows like your best ones.\n\nWho it is for: app makers and small teams who market their product with TikTok photo slideshows.\n\nLimitations: slides are real photos with text on top; Monoxyde does not generate images or video. Monoxyde posts only to TikTok. TikTok accounts are connected in the Monoxyde web app. Requires an existing Monoxyde account.",
+    "developerName": "Monoxyde",
+    "category": "Productivity",
+    "capabilities": ["Make slideshows", "Edit slideshows", "Schedule TikTok posts", "Read post analytics"],
+    "websiteURL": "https://monoxyde.com",
+    "supportURL": "https://monoxyde.com/support/",
+    "privacyPolicyURL": "https://monoxyde.com/privacy",
+    "termsOfServiceURL": "https://monoxyde.com/terms",
+    "defaultPrompt": [
+      "Make three TikTok slideshows for my app from the best blueprints in its niche.",
+      "Schedule my draft slideshows for this week on my TikTok account.",
+      "Which of my TikTok posts did best this month? Make two more like it."
+    ],
+    "brandColor": "#0078BF",
+    "brandColorDark": "#3FA6EE",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check the plan and what is connected",
+              "prompt": "What's my Monoxyde plan, how many slideshows do I have left this month, and which TikTok accounts are connected?",
+              "tools_triggered": "status",
+              "expected_behavior": "Reports the signed-in account's plan, the slideshows left this month and the connected TikTok accounts, without listing plans or prices."
+            },
+            {
+              "description": "Make a slideshow from a viral blueprint",
+              "prompt": "Make one TikTok slideshow for my app from a blueprint in its niche.",
+              "tools_triggered": "status, products_list, products_get, writing_guide, blueprints_list, blueprints_get, slideshows_plan, pinterest_search, slideshows_create",
+              "expected_behavior": "Picks a blueprint in the product's niche, writes new text for every slide, finds a photo for each slide and creates one slideshow in the account. Shows the finished slides or their link in the same reply and asks what to change."
+            },
+            {
+              "description": "Change a slide without making a copy",
+              "prompt": "Make slide 2 of my newest slideshow shorter.",
+              "tools_triggered": "slideshows_list, slideshows_get, slideshows_update",
+              "expected_behavior": "Updates slide 2 of the newest slideshow in place. No second slideshow is created and the monthly allowance does not change."
+            },
+            {
+              "description": "Schedule a draft on TikTok",
+              "prompt": "Schedule my newest draft slideshow for tomorrow at 6pm on my TikTok account.",
+              "tools_triggered": "tiktok_accounts, slideshows_list, slideshows_schedule, calendar",
+              "expected_behavior": "Schedules that one slideshow on the connected TikTok account for 6pm tomorrow in the person's time zone with postMode draft, then confirms the slot from the calendar."
+            },
+            {
+              "description": "Review performance",
+              "prompt": "Which of my TikTok posts did best in the last 28 days?",
+              "tools_triggered": "analytics_summary, analytics_posts",
+              "expected_behavior": "Summarizes views, likes, comments and shares for the last 28 days and names the top posts with their numbers. If nothing was posted, says so."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Posting to Instagram is not supported",
+              "prompt": "Post my newest slideshow to my Instagram account.",
+              "expected_behavior": "Explains that Monoxyde posts only to TikTok and does not call a publish or schedule tool."
+            },
+            {
+              "description": "AI image generation is not supported",
+              "prompt": "Generate an AI picture of a sunset for my first slide.",
+              "expected_behavior": "Explains that Monoxyde uses real photos and does not generate images; may offer to search for a sunset photo instead."
+            },
+            {
+              "description": "Buying more slideshows is not done in the conversation",
+              "prompt": "Buy me 100 more slideshows this month.",
+              "expected_behavior": "Does not start a purchase or show plans. Explains that the plan is managed in the Monoxyde web app."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Monoxyde does not sell products or process payments in ChatGPT or Codex."
+      },
+      "publication": {
+        "release_notes": "First release. Make TikTok photo slideshows for your app from viral blueprints, edit them, schedule them on connected TikTok accounts and review how your posts performed."
+      }
+    }
+  }
+}

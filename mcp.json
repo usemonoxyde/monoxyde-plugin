@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "monoxyde": {
+      "url": "https://monoxyde.com/api/mcp"
+    }
+  }
+}
